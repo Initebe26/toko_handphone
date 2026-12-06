@@ -61,5 +61,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     });
 });
 
+Route::middleware(["auth"])->get("/orders/{order:order_number}/invoice", [\App\Http\Controllers\InvoiceController::class, "download"])->name("orders.invoice");
+
 require __DIR__.'/auth.php';
 require __DIR__.'/admin.php';

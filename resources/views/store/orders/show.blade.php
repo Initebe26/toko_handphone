@@ -9,7 +9,15 @@
             <h1 class="text-xl font-extrabold text-slate-900">Pesanan {{ $order->order_number }}</h1>
             <p class="text-xs text-slate-500">Dipesan pada {{ $order->created_at->format('d M Y, H:i') }} WIB</p>
         </div>
-        <a href="{{ route('orders.index') }}" class="btn-secondary !py-2 text-xs">&larr; Kembali ke Pesanan Saya</a>
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="{{ route('orders.invoice', $order) }}" target="_blank" class="btn-primary !bg-slate-800 hover:!bg-slate-900 !py-2 text-xs">
+                &#128424; Download Invoice PDF
+            </a>
+            <a href="https://wa.me/6281234567890?text={{ urlencode('Halo Admin GadgetStore ID, saya ingin konfirmasi pesanan #' . $order->order_number) }}" target="_blank" class="btn-primary !bg-emerald-600 hover:!bg-emerald-700 !py-2 text-xs">
+                Chat WhatsApp
+            </a>
+            <a href="{{ route('orders.index') }}" class="btn-secondary !py-2 text-xs">&larr; Kembali</a>
+        </div>
     </div>
 
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
