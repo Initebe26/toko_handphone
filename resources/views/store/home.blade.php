@@ -4,7 +4,7 @@
 
 @section('content')
 <!-- Hero Banner Utama dengan Glassmorphism & Interactive Slider -->
-<section class="relative overflow-hidden bg-slate-950 text-white" id="hero-section">
+<section class="relative overflow-hidden bg-slate-900 text-white" style="background: linear-gradient(135deg, #0f172a 0%, #172554 55%, #0f172a 100%);" id="hero-section">
     <!-- Efek Glow Latar Belakang -->
     <div class="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-600/30 blur-3xl"></div>
     <div class="pointer-events-none absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-indigo-500/25 blur-3xl"></div>
