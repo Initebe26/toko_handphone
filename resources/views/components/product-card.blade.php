@@ -9,35 +9,35 @@
     $isNew = $product->created_at && $product->created_at->gte(now()->subDays(14));
 @endphp
 
-<div class="group relative flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-sky-600 hover:shadow-xl hover:shadow-emerald-950/10">
-    <a href="{{ route('catalog.show', $product->slug) }}" class="relative block aspect-square overflow-hidden bg-[#FAF7F2]">
+<div class="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-600 hover:shadow-xl hover:shadow-emerald-950/10">
+    <a href="{{ route('catalog.show', $product->slug) }}" class="relative block aspect-square overflow-hidden bg-[#f8fafc]">
         <img src="{{ $imageUrl }}" alt="{{ $product->name }}" loading="lazy" class="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105 {{ $totalStock <= 0 ? 'opacity-50 grayscale' : '' }}">
 
         <!-- Badges Kiri Atas -->
         <div class="absolute left-3 top-3 flex flex-col gap-1.5">
             @if($totalStock <= 0)
-                <span class="rounded-lg bg-[#082f49]/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">Stok Habis</span>
+                <span class="rounded-lg bg-[#1e3a8a]/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white backdrop-blur-sm">Stok Habis</span>
             @else
                 @if($hasDiscount)
                     @php
                         $discountPercent = round((($product->base_price - $product->discount_price) / $product->base_price) * 100);
                     @endphp
-                    <span class="rounded-lg bg-[#FDF6E9] px-2.5 py-1 text-[11px] font-extrabold text-neutral-950 shadow-sm">Hemat {{ $discountPercent }}%</span>
+                    <span class="rounded-lg bg-[#ffffff] px-2.5 py-1 text-[11px] font-extrabold text-white shadow-sm">Hemat {{ $discountPercent }}%</span>
                 @endif
                 @if($isNew)
-                    <span class="rounded-lg bg-[#082f49] px-2.5 py-1 text-[11px] font-bold text-amber-200 shadow-sm">New Release</span>
+                    <span class="rounded-lg bg-[#1e3a8a] px-2.5 py-1 text-[11px] font-bold text-blue-200 shadow-sm">New Release</span>
                 @endif
             @endif
         </div>
 
         <!-- Badge Garansi Resmi Kanan Atas -->
-        <span class="absolute right-3 top-3 rounded-full bg-[#082f49]/85 px-2.5 py-0.5 text-[10px] font-bold text-amber-200 shadow-sm backdrop-blur-sm">
+        <span class="absolute right-3 top-3 rounded-full bg-[#1e3a8a]/85 px-2.5 py-0.5 text-[10px] font-bold text-blue-200 shadow-sm backdrop-blur-sm">
             Garansi Resmi
         </span>
 
         <!-- Overlay Quick View Hitam-Hijau saat Hover -->
         <div class="absolute inset-x-3 bottom-3 translate-y-3 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-            <span class="block w-full rounded-xl bg-[#082f49]/95 py-2 text-center text-xs font-extrabold text-amber-200 shadow-lg ring-1 ring-emerald-500/40 backdrop-blur-sm">
+            <span class="block w-full rounded-xl bg-[#1e3a8a]/95 py-2 text-center text-xs font-extrabold text-blue-200 shadow-lg ring-1 ring-emerald-500/40 backdrop-blur-sm">
                 Pilih Varian & Beli
             </span>
         </div>
@@ -45,11 +45,11 @@
 
     <div class="flex flex-1 flex-col p-4">
         <div class="flex items-center justify-between text-[11px]">
-            <span class="rounded-md bg-[#082f49] px-2 py-0.5 font-bold uppercase tracking-wider text-amber-200">{{ $product->brand?->name ?? 'Official' }}</span>
+            <span class="rounded-md bg-[#1e3a8a] px-2 py-0.5 font-bold uppercase tracking-wider text-blue-200">{{ $product->brand?->name ?? 'Official' }}</span>
             <span class="font-medium text-neutral-400">{{ $product->category?->name }}</span>
         </div>
 
-        <a href="{{ route('catalog.show', $product->slug) }}" class="mt-2 line-clamp-2 text-sm font-bold leading-snug text-neutral-900 transition-colors group-hover:text-sky-800">
+        <a href="{{ route('catalog.show', $product->slug) }}" class="mt-2 line-clamp-2 text-sm font-bold leading-snug text-slate-900 transition-colors group-hover:text-blue-600">
             {{ $product->name }}
         </a>
 
@@ -57,7 +57,7 @@
         @if($product->variants->isNotEmpty())
             <div class="mt-2 flex flex-wrap gap-1">
                 @foreach($product->variants->pluck('size_or_capacity')->unique()->take(3) as $cap)
-                    <span class="rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-700">{{ $cap }}</span>
+                    <span class="rounded border border-slate-200 bg-neutral-50 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-700">{{ $cap }}</span>
                 @endforeach
             </div>
         @endif
@@ -65,9 +65,9 @@
         <div class="mt-auto pt-3.5">
             @if($hasDiscount)
                 <p class="text-xs font-medium text-neutral-400 line-through">{{ format_rupiah($product->base_price) }}</p>
-                <p class="text-base font-extrabold tracking-tight text-sky-800">{{ format_rupiah($displayPrice) }}</p>
+                <p class="text-base font-extrabold tracking-tight text-blue-600">{{ format_rupiah($displayPrice) }}</p>
             @else
-                <p class="text-base font-extrabold tracking-tight text-neutral-900">{{ format_rupiah($displayPrice) }}</p>
+                <p class="text-base font-extrabold tracking-tight text-slate-900">{{ format_rupiah($displayPrice) }}</p>
             @endif
 
             <div class="mt-3 flex items-center justify-between border-t border-neutral-100 pt-2.5 text-xs">
@@ -80,7 +80,7 @@
                 @if($totalStock > 0 && $totalStock <= 5)
                     <span class="font-bold text-amber-600">Sisa {{ $totalStock }} unit</span>
                 @elseif($totalStock > 5)
-                    <span class="font-semibold text-sky-800">Tersedia ({{ $totalStock }})</span>
+                    <span class="font-semibold text-blue-600">Tersedia ({{ $totalStock }})</span>
                 @else
                     <span class="font-medium text-neutral-400">Habis</span>
                 @endif

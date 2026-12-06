@@ -6,17 +6,17 @@
 
 @layer base {
     body {
-        @apply bg-[#FAF7F2] text-slate-800 antialiased;
+        @apply bg-[#f8fafc] text-slate-800 antialiased;
     }
 }
 
 @layer components {
     .btn-primary {
-        @apply inline-flex items-center justify-center rounded-lg bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#FDF6E9] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:opacity-50;
+        @apply inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#ffffff] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:opacity-50;
     }
 
     .btn-secondary {
-        @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-[#FAF7F2] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2;
+        @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-[#f8fafc] focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2;
     }
 
     .btn-danger {
@@ -24,7 +24,7 @@
     }
 
     .form-input {
-        @apply block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-sky-600 focus:ring-emerald-500;
+        @apply block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-600 focus:ring-emerald-500;
     }
 
     .form-label {

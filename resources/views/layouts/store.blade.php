@@ -7,7 +7,7 @@
     <title>@yield('title', config('store.name')) - Toko Handphone Resmi & Terpercaya</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="flex min-h-screen flex-col bg-[#FAF7F2] text-slate-800" x-data="{ mobileMenuOpen: false }">
+<body class="flex min-h-screen flex-col bg-[#f8fafc] text-slate-800" x-data="{ mobileMenuOpen: false }">
 
     <!-- Top Info Bar -->
     <div class="no-print bg-slate-900 px-4 py-2 text-xs text-slate-300">
@@ -36,7 +36,7 @@
                     </svg>
                 </button>
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5">
-                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-700 font-bold text-white shadow-sm">
+                    <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 font-bold text-white shadow-sm">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                         </svg>
@@ -47,17 +47,17 @@
 
             <!-- Desktop Navigation -->
             <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 lg:flex">
-                <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'font-semibold text-sky-800' : 'hover:text-sky-800' }}">Beranda</a>
-                <a href="{{ route('catalog.index') }}" class="{{ request()->routeIs('catalog.*') ? 'font-semibold text-sky-800' : 'hover:text-sky-800' }}">Katalog HP</a>
-                <a href="{{ route('catalog.index', ['sort' => 'discount']) }}" class="hover:text-sky-800">Promo Spesial</a>
-                <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'font-semibold text-sky-800' : 'hover:text-sky-800' }}">Kontak</a>
+                <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'font-semibold text-blue-600' : 'hover:text-blue-600' }}">Beranda</a>
+                <a href="{{ route('catalog.index') }}" class="{{ request()->routeIs('catalog.*') ? 'font-semibold text-blue-600' : 'hover:text-blue-600' }}">Katalog HP</a>
+                <a href="{{ route('catalog.index', ['sort' => 'discount']) }}" class="hover:text-blue-600">Promo Spesial</a>
+                <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'font-semibold text-blue-600' : 'hover:text-blue-600' }}">Kontak</a>
             </nav>
 
             <!-- Search Bar (Desktop) -->
             <form action="{{ route('catalog.index') }}" method="GET" class="hidden max-w-md flex-1 md:block">
                 <div class="relative">
-                    <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari iPhone, Samsung, Xiaomi, RAM 12GB..." class="w-full rounded-full border-slate-300 bg-slate-100 py-2 pl-4 pr-10 text-sm focus:border-sky-600 focus:bg-white focus:ring-blue-500">
-                    <button type="submit" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500 hover:text-sky-800" aria-label="Cari">
+                    <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari iPhone, Samsung, Xiaomi, RAM 12GB..." class="w-full rounded-full border-slate-300 bg-slate-100 py-2 pl-4 pr-10 text-sm focus:border-blue-600 focus:bg-white focus:ring-blue-500">
+                    <button type="submit" class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500 hover:text-blue-600" aria-label="Cari">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
@@ -77,7 +77,7 @@
                     @endif
                 @endauth
 
-                <a href="{{ route('cart.index') }}" class="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-sky-800" title="Keranjang Belanja">
+                <a href="{{ route('cart.index') }}" class="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-blue-600" title="Keranjang Belanja">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
                     </svg>
@@ -85,7 +85,7 @@
                         $cartBadgeCount = $globalCartCount ?? 0;
                     @endphp
                     @if($cartBadgeCount > 0)
-                        <span class="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-sky-700 px-1 text-[11px] font-bold text-white">
+                        <span class="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-blue-600 px-1 text-[11px] font-bold text-white">
                             {{ $cartBadgeCount }}
                         </span>
                     @endif
@@ -93,7 +93,7 @@
 
                 @auth
                     <div class="relative" x-data="{ open: false }">
-                        <button @click="open = !open" @click.away="open = false" type="button" class="flex items-center gap-2 rounded-lg border border-slate-200 bg-[#FAF7F2] px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
+                        <button @click="open = !open" @click.away="open = false" type="button" class="flex items-center gap-2 rounded-lg border border-slate-200 bg-[#f8fafc] px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100">
                             <span class="max-w-[100px] truncate">{{ auth()->user()->name }}</span>
                             <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -102,12 +102,12 @@
 
                         <div x-show="open" x-cloak class="absolute right-0 mt-2 w-52 origin-top-right rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg">
                             @if(auth()->user()->role === 'admin')
-                                <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-sm font-semibold text-sky-800 hover:bg-[#FAF7F2]">Dashboard Admin</a>
+                                <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-[#f8fafc]">Dashboard Admin</a>
                             @else
-                                <a href="{{ route('orders.index') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-[#FAF7F2]">Pesanan Saya</a>
-                                <a href="{{ route('wishlist.index') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-[#FAF7F2]">Wishlist</a>
-                                <a href="{{ route('account.profile') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-[#FAF7F2]">Profil & Keamanan</a>
-                                <a href="{{ route('account.addresses.index') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-[#FAF7F2]">Alamat Pengiriman</a>
+                                <a href="{{ route('orders.index') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-[#f8fafc]">Pesanan Saya</a>
+                                <a href="{{ route('wishlist.index') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-[#f8fafc]">Wishlist</a>
+                                <a href="{{ route('account.profile') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-[#f8fafc]">Profil & Keamanan</a>
+                                <a href="{{ route('account.addresses.index') }}" class="block px-4 py-2 text-sm text-slate-700 hover:bg-[#f8fafc]">Alamat Pengiriman</a>
                             @endif
                             <div class="my-1 border-t border-slate-100"></div>
                             <form method="POST" action="{{ route('logout') }}">
