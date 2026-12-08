@@ -100,7 +100,7 @@
 </section>
 
 <div class="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6 lg:px-8">
-    <!-- Jelajahi Merek Resmi -->
+    <!-- Jelajahi Brands Resmi -->
     @if($brands->isNotEmpty())
         <section class="relative py-10 sm:py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -110,11 +110,11 @@
                     <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
                     Official Partner
                 </span>
-                <h2 class="mt-2.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Merek Smartphone Pilihan</h2>
+                <h2 class="mt-2.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Brands Smartphone Pilihan</h2>
                 <p class="mt-1 text-xs text-slate-500 sm:text-sm">Jelajahi koleksi smartphone resmi dari berbagai brand ternama</p>
             </div>
             <a href="{{ route('catalog.index') }}" class="group inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200/90 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition-all duration-300 hover:border-blue-200 hover:bg-blue-50/60 hover:text-blue-600 sm:self-auto">
-                <span>Lihat Semua Merek</span>
+                <span>Lihat Semua Brands</span>
                 <svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
             </a>
         </div>
