@@ -93,10 +93,10 @@ class MasterDataSeeder extends Seeder
             );
         }
 
-        // Promo Awal
-        Promotion::updateOrCreate(
-            ['code' => 'GADGETBARU'],
+       // Promo & Voucher
+        $promotions = [
             [
+                'code' => 'GADGETBARU',
                 'name' => 'Diskon Pelanggan Baru Rp 250.000',
                 'discount_type' => 'fixed',
                 'discount_value' => 250000,
@@ -107,15 +107,46 @@ class MasterDataSeeder extends Seeder
                 'start_date' => now()->subDay(),
                 'end_date' => now()->addMonths(6),
                 'is_active' => true,
-            ]
-        );
-
-        // Banner Beranda
-        Banner::updateOrCreate(
-            ['title' => 'Koleksi Smartphone Flagship Terbaru 2026'],
+            ],
             [
-                'subtitle' => 'Garansi Resmi Indonesia, IMEI Terdaftar, Cicilan & Promo Spesial.',
-                'image_path' => 'https://placehold.co/1200x420/0f172a/ffffff?text=Flagship+Smartphone+2026+-+Garansi+Resmi',
+                'code' => 'FLAGSHIP10',
+                'name' => 'Diskon 10% Pembelian Flagship (Maks. Rp 1.000.000)',
+                'discount_type' => 'percentage',
+                'discount_value' => 10,
+                'min_purchase' => 8000000,
+                'max_discount' => 1000000,
+                'usage_limit' => 50,
+                'used_count' => 0,
+                'start_date' => now()->subDay(),
+                'end_date' => now()->addMonths(3),
+                'is_active' => true,
+            ],
+        ];
+        foreach ($promotions as $promo) {
+            Promotion::updateOrCreate(['code' => $promo['code']], $promo);
+        }
+
+        // Banner Beranda (Menyalin aset lokal agar aman saat migrate:fresh)
+        $sourceBanner = public_path('images/banners/promo-smartphone.jpg');
+        $targetBanner = 'banners/promo-smartphone.jpg';
+
+        if (file_exists($sourceBanner)) {
+            \Illuminate\Support\Facades\Storage::disk('public')->put(
+                $targetBanner,
+                file_get_contents($sourceBanner)
+            );
+            $bannerImagePath = $targetBanner;
+        } else {
+            $bannerImagePath = 'https://placehold.co/1200x420/0f172a/ffffff?text=Promo+Spesial+Smartphone+-+Diskon+20%25';
+        }
+
+        Banner::where('image_path', 'like', '%placehold.co%')->delete();
+
+        Banner::updateOrCreate(
+            ['title' => 'Promo Spesial Smartphone'],
+            [
+                'subtitle' => 'Diskon Hingga 20% + Gratis Ongkir ke Seluruh Indonesia',
+                'image_path' => $bannerImagePath,
                 'link_url' => '/products',
                 'sort_order' => 1,
                 'is_active' => true,
