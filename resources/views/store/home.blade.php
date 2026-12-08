@@ -2,198 +2,132 @@
 
 @section('title', 'Pusat Penjualan Handphone Resmi & Bergaransi')
 
-@push('styles')
-<!-- Swiper CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-@endpush
-
 @section('content')
-<!-- Hero Banner Carousel Auto-Slide -->
-<section class="relative bg-slate-900 pb-12 pt-6 overflow-hidden">
-    <!-- Dekorasi Latar Belakang -->
-    <div class="pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl"></div>
-    <div class="pointer-events-none absolute -right-20 -bottom-20 h-80 w-80 rounded-full bg-sky-500/15 blur-3xl"></div>
-
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <!-- Swiper Container -->
-        <div class="swiper hero-swiper relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl shadow-slate-950/20">
-            <div class="swiper-wrapper">
-
-                @if(isset($banners) && $banners->isNotEmpty())
-                    @foreach($banners as $banner)
-                        <div class="swiper-slide relative aspect-[21/9] sm:aspect-[16/6] md:aspect-[16/5.5] w-full bg-slate-950">
-                            @if($banner->url)
-                                <a href="{{ $banner->url }}" class="block h-full w-full">
-                            @endif
-                            <img src="{{ \App\Services\FileUploadService::getImageUrl($banner->image_path) }}" 
-                                 alt="{{ $banner->title ?? 'Banner KKPhone' }}" 
-                                 class="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.01]" />
-                            @if($banner->title || $banner->subtitle)
-                                <div class="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/40 to-transparent flex flex-col justify-center px-8 sm:px-16 text-white">
-                                    <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">{{ $banner->title }}</h2>
-                                    @if($banner->subtitle)
-                                        <p class="mt-2 text-xs sm:text-base text-slate-200 max-w-md">{{ $banner->subtitle }}</p>
-                                    @endif
-                                </div>
-                            @endif
-                            @if($banner->url)
-                                </a>
-                            @endif
-                        </div>
-                    @endforeach
-                @else
-                    <!-- Fallback Slide 1: Promo Spesial 12.12 -->
-                    <div class="swiper-slide relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-6 py-8 sm:p-12 lg:p-16 flex flex-col md:flex-row items-center justify-between gap-8 min-h-[300px] sm:min-h-[380px] lg:min-h-[420px]">
-                        <div class="absolute -right-12 -top-12 h-56 w-56 rounded-full bg-sky-400/10 blur-3xl"></div>
-                        <div class="absolute -bottom-16 left-1/4 h-64 w-64 rounded-full bg-blue-600/15 blur-3xl"></div>
-                        <div class="relative z-10 max-w-xl text-left">
-                            <span class="inline-flex items-center gap-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-sky-300">
-                                <span class="h-1.5 w-1.5 animate-ping rounded-full bg-sky-400"></span> Mega Sale 12.12
-                            </span>
-                            <h2 class="mt-4 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                                Harbolnas 12.12 <br class="hidden sm:inline" />
-                                <span class="bg-gradient-to-r from-yellow-300 via-sky-300 to-white bg-clip-text text-transparent">Spesial Smartphone Impian</span>
-                            </h2>
-                            <p class="mt-3 text-xs sm:text-base text-slate-300 max-w-lg leading-relaxed">
-                                Dapatkan potongan harga hingga <strong class="text-white">Rp 1.500.000</strong>, Gratis Ongkir Berasuransi ke seluruh Indonesia, dan cicilan 0%!
-                            </p>
-                            <div class="mt-6 flex flex-wrap items-center gap-3">
-                                <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs sm:text-sm font-extrabold text-blue-950 shadow-lg shadow-blue-500/10 hover:bg-sky-50 transition duration-300">
-                                    <span>Belanja Promo 12.12</span>
-                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                                </a>
-                                <span class="rounded-xl border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-mono font-bold text-white tracking-wider">
-                                    KODE: <span class="text-sky-300">KKPHONE1212</span>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="relative z-10 hidden md:flex items-center justify-center w-1/2 lg:w-5/12 max-h-[340px]">
-                            <img src="{{ asset('banner_promo_1212.jpg') }}" onerror="this.src='https://i.ibb.co/3W0P17h/banner-placeholder.png'" class="object-contain max-h-[280px] sm:max-h-[320px] drop-shadow-2xl animate-float" alt="Promo 12.12" style="animation: float 4s ease-in-out infinite;" />
-                        </div>
-                    </div>
-
-                    <!-- Fallback Slide 2: Koleksi Smartphone Terbaru -->
-                    <div class="swiper-slide relative overflow-hidden bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 px-6 py-8 sm:p-12 lg:p-16 flex flex-col md:flex-row items-center justify-between gap-8 min-h-[300px] sm:min-h-[380px] lg:min-h-[420px]">
-                        <div class="absolute -right-12 -top-12 h-56 w-56 rounded-full bg-blue-500/20 blur-3xl"></div>
-                        <div class="relative z-10 max-w-xl text-left">
-                            <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-300">
-                                New Arrival Collection
-                            </span>
-                            <h2 class="mt-4 text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                                Koleksi Smartphone <br class="hidden sm:inline" />
-                                <span class="bg-gradient-to-r from-sky-400 to-blue-300 bg-clip-text text-transparent">Terbaru &amp; Terlengkap</span>
-                            </h2>
-                            <p class="mt-3 text-xs sm:text-base text-slate-300 max-w-lg leading-relaxed">
-                                Temukan smartphone flagship hingga entry-level dari Apple, Samsung, Xiaomi, OPPO, dan Vivo. Garansi Resmi Indonesia!
-                            </p>
-                            <div class="mt-6">
-                                <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-blue-600/20 hover:bg-blue-500 transition duration-300">
-                                    <span>Lihat Semua Koleksi</span>
-                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="relative z-10 hidden md:flex items-center justify-center w-1/2 lg:w-5/12 max-h-[340px]">
-                            <img src="{{ asset('banner_koleksi_smartphone.jpg') }}" onerror="this.src='https://i.ibb.co/3W0P17h/banner-placeholder.png'" class="object-contain max-h-[280px] sm:max-h-[320px] drop-shadow-2xl" alt="Koleksi Smartphone" />
-                        </div>
-                    </div>
-                @endif
-
-            </div>
-
-            <!-- Navigasi Panah (Kiri & Kanan) -->
-            <button class="swiper-button-prev-custom absolute left-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-slate-900/40 border border-white/10 text-white backdrop-blur-md transition hover:bg-blue-600 hover:border-blue-500 shadow-md">
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
-            </button>
-            <button class="swiper-button-next-custom absolute right-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-slate-900/40 border border-white/10 text-white backdrop-blur-md transition hover:bg-blue-600 hover:border-blue-500 shadow-md">
-                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
-            </button>
-
-            <!-- Pagination Dots -->
-            <div class="swiper-pagination-custom absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2"></div>
-        </div>
-    </div>
-</section>
-
-<!-- CSS Tambahan dan Animasi Swiper -->
-<style>
-@keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-8px); }
-}
-.swiper-pagination-custom .swiper-pagination-bullet {
-    width: 8px;
-    height: 8px;
-    background: rgba(255, 255, 255, 0.4);
-    border-radius: 9999px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-.swiper-pagination-custom .swiper-pagination-bullet-active {
-    width: 24px;
-    background: #38bdf8 !important;
-}
-</style>
-
-<!-- Swiper JS & Script Auto-Slide -->
-@push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    const swiper = new Swiper(".hero-swiper", {
-        loop: true,
-        speed: 800,
-        autoplay: {
-            delay: 4500, // Bergeser otomatis setiap 4.5 detik
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true, // Berhenti saat kursor mouse di atas banner
-        },
-        effect: "slide",
-        navigation: {
-            nextEl: ".swiper-button-next-custom",
-            prevEl: ".swiper-button-prev-custom",
-        },
-        pagination: {
-            el: ".swiper-pagination-custom",
-            clickable: true,
-            bulletClass: "swiper-pagination-bullet",
-            bulletActiveClass: "swiper-pagination-bullet-active",
-        },
-    });
-});
-</script>
-@endpush
-<!-- Hero Banner Utama -->
-<section class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+<!-- Hero Banner Utama (Auto-Slide) -->
+<section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white">
+    <div id="hero-banner-carousel" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         @if($banners->isNotEmpty())
-            @php $hero = $banners->first(); @endphp
-            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
-                <div>
-                    <span class="inline-block rounded-full bg-blue-500/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-300 ring-1 ring-blue-400/30">
-                        Garansi Resmi Indonesia • Pengiriman Aman
-                    </span>
-                    <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
-                        {{ $hero->title }}
-                    </h1>
-                    @if($hero->subtitle)
-                        <p class="mt-4 text-base text-slate-300 sm:text-lg">
-                            {{ $hero->subtitle }}
-                        </p>
-                    @endif
-                    <div class="mt-8 flex flex-wrap gap-3">
-                        <a href="{{ $hero->link_url ?: route('catalog.index') }}" class="btn-primary !px-6 !py-3 text-base">
-                            Belanja Sekarang
-                        </a>
-                        <a href="{{ route('catalog.index', ['sort' => 'popular']) }}" class="btn-secondary !border-slate-600 !bg-slate-800/70 !px-6 !py-3 text-base !text-white hover:!bg-slate-800">
-                            Lihat HP Terpopuler
-                        </a>
+            <div class="grid grid-cols-1">
+                @foreach($banners as $index => $hero)
+                    <div data-hero-slide="{{ $index }}" class="col-start-1 row-start-1 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 transition-all duration-700 ease-out {{ $loop->first ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 translate-x-6 pointer-events-none z-0' }}">
+                        <div>
+                            <span class="inline-block rounded-full bg-blue-500/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-300 ring-1 ring-blue-400/30">
+                                Garansi Resmi Indonesia • Pengiriman Aman
+                            </span>
+                            @if($loop->first)
+                                <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
+                                    {{ $hero->title }}
+                                </h1>
+                            @else
+                                <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
+                                    {{ $hero->title }}
+                                </h2>
+                            @endif
+                            @if($hero->subtitle)
+                                <p class="mt-4 text-base text-slate-300 sm:text-lg">
+                                    {{ $hero->subtitle }}
+                                </p>
+                            @endif
+                            <div class="mt-8 flex flex-wrap gap-3">
+                                <a href="{{ $hero->link_url ?: route('catalog.index') }}" class="btn-primary !px-6 !py-3 text-base">
+                                    Belanja Sekarang
+                                </a>
+                                <a href="{{ route('catalog.index', ['sort' => 'popular']) }}" class="btn-secondary !border-slate-600 !bg-slate-800/70 !px-6 !py-3 text-base !text-white hover:!bg-slate-800">
+                                    Lihat HP Terpopuler
+                                </a>
+                            </div>
+                        </div>
+                        <div class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+                            <img src="{{ \App\Services\FileUploadService::getImageUrl($hero->image_path) }}" alt="{{ $hero->title }}" class="h-72 w-full object-cover sm:h-96">
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            @if($banners->count() > 1)
+                <div class="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
+                    <div class="flex items-center gap-2">
+                        @foreach($banners as $index => $hero)
+                            <button type="button" data-hero-dot="{{ $index }}" aria-label="Slide {{ $index + 1 }}" class="h-2 rounded-full transition-all duration-300 {{ $loop->first ? 'w-8 bg-blue-400' : 'w-2 bg-white/30 hover:bg-white/60' }}"></button>
+                        @endforeach
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="hero-prev" aria-label="Banner Sebelumnya" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition hover:border-blue-400/50 hover:bg-blue-600">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+                        </button>
+                        <button type="button" id="hero-next" aria-label="Banner Berikutnya" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition hover:border-blue-400/50 hover:bg-blue-600">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                        </button>
                     </div>
                 </div>
-                <div class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
-                    <img src="{{ \App\Services\FileUploadService::getImageUrl($hero->image_path) }}" alt="{{ $hero->title }}" class="h-72 w-full object-cover sm:h-96">
-                </div>
-            </div>
+
+                <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    const container = document.getElementById("hero-banner-carousel");
+                    if (!container) return;
+                    const slides = Array.from(container.querySelectorAll("[data-hero-slide]"));
+                    const dots = Array.from(container.querySelectorAll("[data-hero-dot]"));
+                    const prevBtn = document.getElementById("hero-prev");
+                    const nextBtn = document.getElementById("hero-next");
+                    if (slides.length <= 1) return;
+
+                    let current = 0;
+                    let timer = null;
+
+                    function goTo(index) {
+                        const total = slides.length;
+                        const next = (index + total) % total;
+                        if (next === current) return;
+
+                        slides[current].classList.remove("opacity-100", "translate-x-0", "z-10");
+                        slides[current].classList.add("opacity-0", "-translate-x-6", "pointer-events-none", "z-0");
+
+                        slides[next].classList.remove("opacity-0", "translate-x-6", "-translate-x-6", "pointer-events-none", "z-0");
+                        slides[next].classList.add("opacity-100", "translate-x-0", "z-10");
+
+                        dots.forEach((dot, i) => {
+                            if (i === next) {
+                                dot.classList.remove("w-2", "bg-white/30", "hover:bg-white/60");
+                                dot.classList.add("w-8", "bg-blue-400");
+                            } else {
+                                dot.classList.remove("w-8", "bg-blue-400");
+                                dot.classList.add("w-2", "bg-white/30", "hover:bg-white/60");
+                            }
+                        });
+
+                        current = next;
+                    }
+
+                    function startAuto() {
+                        stopAuto();
+                        timer = setInterval(() => goTo(current + 1), 4500);
+                    }
+
+                    function stopAuto() {
+                        if (timer) clearInterval(timer);
+                    }
+
+                    dots.forEach((dot, idx) => dot.addEventListener("click", () => { goTo(idx); startAuto(); }));
+                    prevBtn?.addEventListener("click", () => { goTo(current - 1); startAuto(); });
+                    nextBtn?.addEventListener("click", () => { goTo(current + 1); startAuto(); });
+
+                    container.addEventListener("mouseenter", stopAuto);
+                    container.addEventListener("mouseleave", startAuto);
+
+                    let touchStartX = 0;
+                    container.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+                    container.addEventListener("touchend", (e) => {
+                        const diff = e.changedTouches[0].screenX - touchStartX;
+                        if (Math.abs(diff) > 40) {
+                            goTo(diff < 0 ? current + 1 : current - 1);
+                            startAuto();
+                        }
+                    }, { passive: true });
+
+                    startAuto();
+                });
+                </script>
+            @endif
         @else
             <div class="max-w-2xl">
                 <span class="inline-block rounded-full bg-blue-500/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-300">
