@@ -29,6 +29,7 @@ Route::middleware(['auth', 'active', 'role:admin'])
         Route::resource('categories', CategoryController::class)->except(['show']);
         Route::resource('brands', BrandController::class)->except(['show']);
         Route::resource('products', ProductController::class);
+        Route::delete('/products/{product}/images/{image}', [ProductController::class, 'destroyImage'])->name('products.images.destroy');
 
         // Varian Produk
         if (class_exists(ProductVariantController::class)) {
