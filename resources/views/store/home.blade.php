@@ -101,59 +101,7 @@
 
 <div class="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6 lg:px-8">
     <!-- Jelajahi Brands Resmi -->
-    @if($brands->isNotEmpty())
-        <section class="relative py-10 sm:py-12">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-600 ring-1 ring-inset ring-blue-600/15">
-                    <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
-                    Official Partner
-                </span>
-                <h2 class="mt-2.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Brands Smartphone Pilihan</h2>
-                <p class="mt-1 text-xs text-slate-500 sm:text-sm">Jelajahi koleksi smartphone resmi dari berbagai brand ternama</p>
-            </div>
-            <a href="{{ route('catalog.index') }}" class="group inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200/90 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition-all duration-300 hover:border-blue-200 hover:bg-blue-50/60 hover:text-blue-600 sm:self-auto">
-                <span>Lihat Semua Brands</span>
-                <svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-            </a>
-        </div>
-
-        <div class="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
-            @foreach($brands as $brand)
-                <a href="{{ route('catalog.index', ['brand' => $brand->slug]) }}" class="group relative flex flex-col items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-5 text-center shadow-sm shadow-slate-900/[0.03] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-blue-300/90 hover:bg-gradient-to-b hover:from-white hover:to-blue-50/40 hover:shadow-xl hover:shadow-blue-950/[0.08]">
-                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50/90 ring-1 ring-slate-200/70 transition-all duration-300 group-hover:scale-105 group-hover:bg-blue-50/80 group-hover:ring-blue-200">
-                        @if($brand->logo)
-                            <img src="{{ \App\Services\FileUploadService::getImageUrl($brand->logo) }}" alt="{{ $brand->name }}" class="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-105">
-                        @else
-                            <span class="bg-gradient-to-br from-blue-600 to-sky-500 bg-clip-text text-base font-extrabold tracking-tight text-transparent">
-                                {{ strtoupper(mb_substr($brand->name, 0, 2)) }}
-                            </span>
-                        @endif
-                    </div>
-
-                    <h3 class="mt-3.5 line-clamp-1 text-sm font-bold text-slate-800 transition-colors duration-300 group-hover:text-blue-600">
-                        {{ $brand->name }}
-                    </h3>
-
-                    @if(isset($brand->products_count))
-                        <span class="mt-1.5 inline-flex items-center rounded-full bg-slate-100/90 px-2.5 py-0.5 text-[11px] font-medium text-slate-500 transition-colors duration-300 group-hover:bg-blue-100/70 group-hover:text-blue-700">
-                            {{ $brand->products_count }} Produk
-                        </span>
-                    @else
-                        <span class="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 transition-colors duration-300 group-hover:text-blue-600">
-                            <span>Lihat koleksi</span>
-                            <span class="transition-transform duration-300 group-hover:translate-x-0.5">&rarr;</span>
-                        </span>
-                    @endif
-
-                    <span class="absolute inset-x-6 bottom-0 h-0.5 scale-x-0 rounded-full bg-gradient-to-r from-blue-600 to-sky-400 transition-transform duration-300 group-hover:scale-x-100"></span>
-                </a>
-            @endforeach
-        </div>
-    </div>
-</section>
-
+    
 <!-- Banner Promo Spesial 12.12 -->
 <section id="promo-1212-banner" class="py-4 sm:py-6">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -243,6 +191,59 @@
     setInterval(updateCountdown, 1000);
 })();
 </script>
+
+@if($brands->isNotEmpty())
+        <section class="relative py-10 sm:py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-600 ring-1 ring-inset ring-blue-600/15">
+                    <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+                    Official Partner
+                </span>
+                <h2 class="mt-2.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Brands Smartphone Pilihan</h2>
+                <p class="mt-1 text-xs text-slate-500 sm:text-sm">Jelajahi koleksi smartphone resmi dari berbagai brand ternama</p>
+            </div>
+            <a href="{{ route('catalog.index') }}" class="group inline-flex items-center gap-1.5 self-start rounded-full border border-slate-200/90 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition-all duration-300 hover:border-blue-200 hover:bg-blue-50/60 hover:text-blue-600 sm:self-auto">
+                <span>Lihat Semua Brands</span>
+                <svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
+            @foreach($brands as $brand)
+                <a href="{{ route('catalog.index', ['brand' => $brand->slug]) }}" class="group relative flex flex-col items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-5 text-center shadow-sm shadow-slate-900/[0.03] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-blue-300/90 hover:bg-gradient-to-b hover:from-white hover:to-blue-50/40 hover:shadow-xl hover:shadow-blue-950/[0.08]">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50/90 ring-1 ring-slate-200/70 transition-all duration-300 group-hover:scale-105 group-hover:bg-blue-50/80 group-hover:ring-blue-200">
+                        @if($brand->logo)
+                            <img src="{{ \App\Services\FileUploadService::getImageUrl($brand->logo) }}" alt="{{ $brand->name }}" class="h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-105">
+                        @else
+                            <span class="bg-gradient-to-br from-blue-600 to-sky-500 bg-clip-text text-base font-extrabold tracking-tight text-transparent">
+                                {{ strtoupper(mb_substr($brand->name, 0, 2)) }}
+                            </span>
+                        @endif
+                    </div>
+
+                    <h3 class="mt-3.5 line-clamp-1 text-sm font-bold text-slate-800 transition-colors duration-300 group-hover:text-blue-600">
+                        {{ $brand->name }}
+                    </h3>
+
+                    @if(isset($brand->products_count))
+                        <span class="mt-1.5 inline-flex items-center rounded-full bg-slate-100/90 px-2.5 py-0.5 text-[11px] font-medium text-slate-500 transition-colors duration-300 group-hover:bg-blue-100/70 group-hover:text-blue-700">
+                            {{ $brand->products_count }} Produk
+                        </span>
+                    @else
+                        <span class="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 transition-colors duration-300 group-hover:text-blue-600">
+                            <span>Lihat koleksi</span>
+                            <span class="transition-transform duration-300 group-hover:translate-x-0.5">&rarr;</span>
+                        </span>
+                    @endif
+
+                    <span class="absolute inset-x-6 bottom-0 h-0.5 scale-x-0 rounded-full bg-gradient-to-r from-blue-600 to-sky-400 transition-transform duration-300 group-hover:scale-x-100"></span>
+                </a>
+            @endforeach
+        </div>
+    </div>
+</section>
     @endif
 
     <!-- Filter Kategori -->
