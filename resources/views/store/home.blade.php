@@ -102,8 +102,7 @@
 <div class="mx-auto max-w-7xl space-y-14 px-4 py-12 sm:px-6 lg:px-8">
     <!-- Jelajahi Merek Resmi -->
     @if($brands->isNotEmpty())
-        @if(isset($brands) && $brands->isNotEmpty())
-<section class="relative py-10 sm:py-12">
+        <section class="relative py-10 sm:py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -154,7 +153,7 @@
         </div>
     </div>
 </section>
-@endif
+    @endif
 
     <!-- Filter Kategori -->
     @if($categories->isNotEmpty())
